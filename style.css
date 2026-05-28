@@ -1,0 +1,745 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* iOS FIX: Remove background-attachment fixed from body */
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #f5ebe4;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* iOS FIX: Use a fixed pseudo-element for the background image */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(8, 8, 12, 0.55), rgba(8, 8, 12, 0.62)), url("site_background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+}
+
+.bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: 
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 40%),
+        radial-gradient(circle at bottom, rgba(255, 220, 210, 0.06), transparent 45%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.30));
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.main-logo {
+    width: 57px;
+    height: 57px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.25));
+    opacity: 0.95;
+}
+
+.logo-text {
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: #f7e8dc;
+    font-weight: 500;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* HERO */
+.hero-section {
+    min-height: 100svh;
+    padding: 90px 22px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-card {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 40px 10px;
+    text-align: center;
+    animation: floatCard 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hero-card-logo {
+    width: clamp(240px, 50vw, 280px);
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 16px;
+    transform: translateY(-25px);
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
+    opacity: 0.85;
+}
+
+@keyframes floatCard {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(54px, 15vw, 78px);
+    font-weight: 400;
+    line-height: 0.92;
+    color: #fff7f2;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.hero-title span {
+    display: block;
+    margin: 18px 0;
+    font-size: clamp(24px, 6vw, 34px);
+    color: #e8c28e;
+    letter-spacing: 8px;
+    font-weight: 500;
+    text-shadow: 0 0 18px rgba(232, 194, 142, 0.18);
+}
+
+.gold-divider {
+    width: 130px;
+    height: 2px;
+    background: linear-gradient(90deg, #ffedba, #e4c089, #fff1c8);
+    margin: 38px auto 32px;
+    box-shadow: 0 0 22px rgba(238, 200, 132, 0.32), inset 0 0 4px rgba(255, 243, 203, 0.28);
+}
+
+.hero-subtext {
+    font-size: clamp(10px, 3vw, 13px);
+    letter-spacing: 4px;
+    line-height: 2;
+    margin-bottom: 42px;
+    color: #fbebdf;
+    font-weight: 500;
+    text-shadow: 0 2px 16px rgba(255, 229, 182, 0.16);
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+}
+
+/* BUTTONS */
+.invite-btn,
+.calendar-btn,
+.venue-btn {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #7b001f, #c2184b);
+    color: white;
+    text-decoration: none;
+    letter-spacing: 3px;
+    font-size: clamp(12px, 3vw, 14px);
+    font-weight: 700;
+    border: 1px solid rgba(255, 220, 170, 0.75);
+    box-shadow: 0 0 0 1px rgba(255, 215, 160, 0.25), 0 0 25px rgba(255, 215, 160, 0.18), 0 14px 34px rgba(122, 0, 31, 0.28);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 58px;
+    transition: transform 280ms ease, box-shadow 280ms ease;
+}
+
+.calendar-btn {
+    margin: 28px auto 0;
+}
+
+.invite-btn::before,
+.calendar-btn::before,
+.venue-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    animation: shine 4s infinite;
+}
+
+@keyframes shine {
+    0% { left: -120%; }
+    100% { left: 150%; }
+}
+
+/* SECTIONS */
+.section {
+    padding: 42px 16px;
+}
+
+/* INVITATION */
+.invitation-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 430px;
+    /* OVERFLOW FIX: Removed rigid aspect ratio to let flexbox adapt */
+    min-height: 600px;
+    margin: auto;
+    padding: 42px 20px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: center;
+    border-radius: 34px;
+    background: rgba(255, 245, 238, 0.14);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22), 0 35px 80px rgba(0, 0, 0, 0.30);
+}
+
+.invitation-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("invitation.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.86;
+    z-index: 0;
+}
+
+.invitation-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 252, 248, 0.52), rgba(255, 248, 244, 0.60));
+    z-index: 1;
+}
+
+.invitation-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+.section-mini-title {
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 26px;
+    font-weight: 700;
+    color: #7A5B4E;
+}
+
+.family-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.person-name {
+    font-size: clamp(14px, 3.5vw, 18px);
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #5A382D;
+    line-height: 1.3;
+}
+
+.parent-text {
+    font-size: clamp(10px, 2.5vw, 13px);
+    line-height: 1.5;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #6E5144;
+}
+
+.address-text {
+    font-size: clamp(10px, 2.5vw, 12px);
+    line-height: 1.4;
+    color: #85695D;
+}
+
+.bible-section {
+    margin: 15px 0;
+}
+
+.bible-quote {
+    color: #6B4C40;
+    font-size: clamp(18px, 4vw, 22px);
+    font-weight: 500;
+    font-family: 'Great Vibes', cursive;
+    line-height: 1.4;
+    margin-bottom: 5px;
+}
+
+.bible-quote2 {
+    color: #6B4C40;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    text-align: right;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.couple-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 6vw, 38px);
+    line-height: 1;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: #4A2E25;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.couple-title span {
+    color: #C89B5B;
+}
+
+.wedding-date {
+    margin-top: 10px;
+    line-height: 1.8;
+    letter-spacing: 2px;
+    font-size: clamp(12px, 3vw, 14px);
+    font-weight: 700;
+    color: #65483C;
+}
+
+.blessing-text {
+    margin-top: 20px;
+    line-height: 1.5;
+    color: #6B4C40;
+    font-size: clamp(18px, 4vw, 22px);
+    font-weight: 400;
+    font-family: 'Great Vibes', cursive;
+}
+
+/* COUNTDOWN & CALENDAR */
+.countdown-card,
+.calendar-card {
+    position: relative;
+    overflow: hidden;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 42px 18px;
+    text-align: center;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.20);
+}
+
+.countdown-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("timer_bg.png");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.22;
+    mix-blend-mode: screen;
+    z-index: 0;
+}
+
+.countdown-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.12));
+    z-index: 1;
+}
+
+.countdown-card > *, .calendar-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+.countdown-scroll {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 7vw, 34px);
+    margin-bottom: 24px;
+    color: #fff4ee;
+    text-align: center;
+}
+
+.countdown-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    width: 75px;
+    padding: 16px 8px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.time-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 6vw, 30px);
+    color: #fff4ef;
+}
+
+.time-box span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    display: block;
+}
+
+.countdown-text,
+.calendar-subtext {
+    font-size: clamp(10px, 2.5vw, 11px);
+    letter-spacing: 2px;
+    line-height: 1.8;
+    color: #f0ddd2;
+}
+
+/* CALENDAR */
+.calendar-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("calender.png");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.50;
+    z-index: 0;
+}
+
+.calendar-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(121, 104, 90, 0.3), rgba(0, 0, 0, 0.38));
+    z-index: 1;
+}
+
+/* VENUE SECTION */
+.venue-section-card {
+    position: relative;
+    overflow: hidden;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 34px 20px;
+    border-radius: 36px;
+    background: rgba(255, 255, 250, 0.14);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+.venue-section-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at top, rgba(255, 244, 220, 0.12), transparent 38%);
+}
+
+.venue-list {
+    display: grid;
+    gap: 22px;
+}
+
+.venue-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 18px;
+    border-radius: 28px;
+    background: rgba(252, 246, 239, 0.96);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.10);
+    transition: transform 280ms ease, box-shadow 280ms ease;
+}
+
+.venue-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.14);
+}
+
+.venue-item-title {
+    font-size: 14px;
+    letter-spacing: 5px;
+    color: #7c5d47;
+    font-weight: 700;
+    text-align: center;
+}
+
+.venue-map-card {
+    position: relative;
+    border-radius: 24px;
+    height: 190px; /* FIX: Changed from min-height to exact height for iframe stability */
+    background: #f7efe4;
+    overflow: hidden;
+}
+
+.venue-map-preview {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    transition: transform 560ms ease;
+}
+
+.venue-map-blocker {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    cursor: pointer;
+}
+
+.venue-address {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    color: #7b5f4e;
+    line-height: 1.6;
+    font-size: clamp(15px, 3.5vw, 17px);
+    font-weight: 600;
+}
+
+.venue-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.venue-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: rgba(255, 249, 241, 0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.7), 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.venue-icon img {
+    width: 48px;
+    height: auto;
+}
+
+/* FOOTER */
+.footer {
+    padding: 30px 15px;
+}
+
+.footer-compliment-text {
+    font-family: 'Parisienne', cursive;
+    font-size: clamp(20px, 5vw, 24px);
+    line-height: 1.5;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.footer-compliment-name {
+    display: block;
+    font-size: 12px;
+    color: #ffffff;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* ANIMATIONS & OVERLAY */
+.fade-scroll-section, .fade-scroll {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 900ms ease, transform 900ms ease;
+}
+
+.fade-scroll.visible, .fade-scroll-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body.intro-active {
+    overflow: hidden;
+}
+
+body.intro-active > *:not(#intro-overlay) {
+    visibility: hidden;
+    opacity: 0;
+}
+
+body.intro-active.intro-revealing > *:not(#intro-overlay) {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.intro-backdrop {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, #fdf8f5 0%, #ecdcc9 100%);
+    backdrop-filter: blur(12px) saturate(110%);
+    -webkit-backdrop-filter: blur(12px) saturate(110%);
+    z-index: 1;
+}
+
+.intro-envelope {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.envelope-panel {
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    width: 65vw;
+    box-shadow: 0 0 100px rgba(255, 255, 255, 0.95), inset 0 0 80px rgba(255, 255, 255, 0.342);
+    transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-left {
+    left: -15vw;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    background: linear-gradient(115deg, #ebdcc9, #f4eae1, #f7cfd8, #fdf5f6);
+}
+
+.envelope-right {
+    right: -15vw;
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+    background: linear-gradient(-115deg, #ebdcc9, #f4eae1, #f7cfd8, #fdf5f6);
+}
+
+#intro-overlay.opening .envelope-left { transform: translateX(-100%); }
+#intro-overlay.opening .envelope-right { transform: translateX(100%); }
+
+.intro-content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.intro-logo-wrap {
+    width: clamp(160px, 35vw, 340px);
+    height: clamp(160px, 35vw, 340px);
+    animation: floatingLogo 2.0s ease-in-out infinite;
+}
+
+.intro-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes floatingLogo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.intro-tap-text {
+    margin-top: 40px;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 12px;
+    color: #e642a1;
+    animation: tapBreathing 1.5s ease-in-out infinite;
+}
+
+@keyframes tapBreathing {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 0.6; }
+}
+
+#intro-overlay.opening .intro-logo-wrap,
+#intro-overlay.opening .intro-tap-text {
+    animation: none;
+}
+
+#intro-overlay.opening .intro-tap-text {
+    opacity: 0;
+    transition: opacity 400ms ease;
+}
+
+#intro-overlay.opening .intro-backdrop {
+    opacity: 0.01;
+    transition: opacity 1400ms ease 300ms;
+}
+
+#intro-overlay.faded {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .intro-logo-wrap, .intro-tap-text { animation: none !important; }
+}
