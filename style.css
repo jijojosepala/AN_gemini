@@ -161,15 +161,13 @@ body{
 }
 .hero-card-logo {
 
-    display: block;
-
-    margin: 0 auto 16px;
-
     width: clamp(240px, 50vw, 280px);
 
     height: auto;
 
     object-fit: contain;
+
+    margin-bottom: 16px;
 
     transform: translateY(-25px);
 
@@ -192,7 +190,6 @@ body{
         transform:translateY(0px);
     }
 }
-
 .hero-title{
 
     font-family:
