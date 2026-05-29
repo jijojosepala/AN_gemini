@@ -190,6 +190,7 @@ body{
         transform:translateY(0px);
     }
 }
+
 .hero-title{
 
     font-family:
@@ -1758,11 +1759,11 @@ body.intro-active.intro-revealing > *:not(#intro-overlay){
 
 .time-box{
 
-    width:84px;
+    width:60px;
 
-    min-width:84px;
+    min-width:60px;
 
-    max-width:84px;
+    max-width:60px;
 
     padding:18px 4px;
 
@@ -1841,28 +1842,15 @@ body.intro-active.intro-revealing > *:not(#intro-overlay){
     0 1px 2px rgba(255,250,244,0.16);
 }
 
-.venue-icon{
-
-    width:72px;
-
-    height:72px;
-
-    min-width:72px;
-
-    border-radius:16px;
-
-    background:
-    rgba(255,249,241,0.96);
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    box-shadow:
-    inset 0 1px 3px rgba(255,255,255,0.7),
-    0 6px 18px rgba(0,0,0,0.08);
+.venue-icon {
+    width: 40px;
+    height: 60px;
+    border-radius: 16px;
+    background: rgba(255, 249, 241, 0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.7), 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
 .venue-icon img{
@@ -1944,9 +1932,9 @@ iframe{
 
     .time-box{
 
-        width:82px;
-        min-width:82px;
-        max-width:82px;
+        width:60px;
+        min-width:60px;
+        max-width:60px;
     }
 }
 
@@ -2012,11 +2000,11 @@ iframe{
 
     .time-box{
 
-        width:76px;
+        width:60px;
 
-        min-width:76px;
+        min-width:60px;
 
-        max-width:76px;
+        max-width:60px;
 
         padding:16px 2px;
     }
